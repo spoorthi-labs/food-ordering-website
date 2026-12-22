@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}FoodieHub | Order something delicious{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">GOOD FOOD, GOOD MOOD</p>
+    <h1>Your next favourite<br><span>meal is here.</span></h1>
+    <p class="hero-sub">Explore local favourites, pick your cravings, and let the good food come to you.</p>
+    <form class="search" method="get" action="{{ url_for('index') }}">
+      <span>⌕</span><input name="q" value="{{ term }}" placeholder="Search dishes or restaurants">
+      <button class="btn" type="submit">Search</button>
+    </form>
+  </div>
+  <div class="hero-image"><img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1200&q=85" alt="Colourful food spread"><div class="floating-note">✦ Made fresh, just for you</div></div>
+</section>
+<div class="section-heading"><div><p class="eyebrow">OUR MENU</p><h2>{% if term %}Search results{% else %}Popular right now{% endif %}</h2></div><span class="muted">{{ foods|length }} delicious choices</span></div>
+{% if foods %}
+<div class="food-grid">
+{% for food in foods %}
+  <article class="food-card">
+    <div class="food-photo"><img src="{{ food.image_url or 'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=80' }}" alt="{{ food.name }}" loading="lazy"><span class="photo-tag">CHEF'S PICK</span></div>
+    <div class="food-info"><p class="restaurant">{{ food.restaurant_name }}</p><h3>{{ food.name }}</h3><p class="description">{{ food.description or 'Prepared fresh with care.' }}</p><div class="food-bottom"><strong>₹{{ '%.2f'|format(food.price) }}</strong><form method="post" action="{{ url_for('add_to_cart', food_id=food.food_item_id) }}"><button class="add-btn" aria-label="Add {{ food.name }} to cart">+</button></form></div></div>
+  </article>
+{% endfor %}
+</div>
+{% else %}
+<div class="empty"><div class="empty-icon">🍽</div><h3>No dishes found</h3><p>Try another dish or restaurant name.</p><a class="btn" href="{{ url_for('index') }}">Show all food</a></div>
+{% endif %}
+{% endblock %}

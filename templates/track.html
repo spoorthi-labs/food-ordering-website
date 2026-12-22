@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Track order | FoodieHub{% endblock %}
+{% block content %}
+<div class="simple-heading"><p class="eyebrow">FROM KITCHEN TO DOORSTEP</p><h1>Track your order</h1><p class="muted">Enter the order number you received after checkout.</p></div>
+<form class="panel track-form" method="post"><label>Order number<input required type="number" min="1" name="order_id" placeholder="e.g. 1"></label><button class="btn" type="submit">Find order</button></form>
+{% if order %}<section class="panel track-result"><p class="eyebrow">ORDER #{{ order.order_id }}</p><h2>{{ order.order_status }}</h2><p class="muted">Placed: {{ order.order_date }} · Total ₹{{ '%.2f'|format(order.total_amount) }}</p><div class="status-track"><div class="status-dot active"></div><div><strong>{{ order.delivery_status or order.order_status }}</strong><p class="muted">Current status recorded in the database</p></div></div>{% if order.delivery_person %}<p>Delivery partner: {{ order.delivery_person }}</p>{% endif %}</section>{% endif %}
+{% endblock %}

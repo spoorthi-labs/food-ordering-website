@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Database setup needed | FoodieHub{% endblock %}
+{% block content %}
+<div class="empty"><div class="empty-icon">⚙</div><h1>Let's connect the database</h1><p>FoodieHub could not read the MySQL tables. Make sure MySQL is running and you have executed <code>schema.sql</code>.</p><details><summary>Technical details</summary><pre>{{ error }}</pre></details><p>Check the database password in <code>app.py</code>, then refresh this page.</p></div>
+{% endblock %}

@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Checkout | FoodieHub{% endblock %}
+{% block content %}
+<div class="simple-heading"><p class="eyebrow">ALMOST THERE</p><h1>Checkout</h1><p class="muted">Enter your delivery details to place your order.</p></div>
+<div class="cart-layout"><form class="panel checkout-form" method="post"><h2>Delivery details</h2><label>Full name<input required name="customer_name" placeholder="Your name"></label><label>Email address<input required type="email" name="email" placeholder="you@example.com"></label><label>Phone number<input required name="phone" placeholder="Mobile number"></label><label>Delivery address<textarea required name="address" rows="3" placeholder="House number, street, area, city"></textarea></label><div class="payment-note">💵 Payment method: Cash on Delivery (demo)</div><button class="btn full" type="submit">Place order · ₹{{ '%.2f'|format(total) }}</button></form><aside class="panel summary"><h3>Your order</h3>{% for item in items %}<div class="summary-line"><span>{{ item.qty }} × {{ item.name }}</span><strong>₹{{ '%.2f'|format(item.subtotal) }}</strong></div>{% endfor %}<hr><div class="summary-line total"><span>Total</span><strong>₹{{ '%.2f'|format(total) }}</strong></div></aside></div>
+{% endblock %}
